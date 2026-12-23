@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rolf · Painel do Dono</title>
+  <!-- Impede indexação em motores de busca (o painel é privado) -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Pequeno ajuste: o painel usa fundo claro próprio, mais "ferramenta" */
+    body.admin{ background:#f3f6ff; color:var(--ink); }
+    body.admin header.site{ background:var(--white); border-bottom-color:var(--line); }
+    body.admin header.site .logo{ color:var(--royal); }
+    body.admin .btn-ghost{ background:var(--royal-soft); color:var(--royal); }
+    body.admin .btn-ghost:hover{ background:#dbe4ff; }
+  </style>
+</head>
+<body class="admin">
+
+  <header class="site">
+    <nav class="nav">
+      <span class="logo">Rolf · Painel</span>
+      <div class="nav-actions">
+        <a href="index.html" target="_blank" class="btn btn-ghost">Ver loja ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="admin-wrap">
+
+    <div class="admin-head">
+      <h1>Painel do Dono</h1>
+      <p>Plataforma privada para gerir o catálogo. Adicione fotos, nome, preço e categoria — aparecem logo na loja.</p>
+    </div>
+
+    <!-- Formulário de upload -->
+    <section class="panel">
+      <h2>Adicionar nova peça</h2>
+
+      <form id="addForm" class="form-grid">
+
+        <div class="field full">
+          <label>Foto da roupa *</label>
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="photoInput" accept="image/*" required>
+            <span class="icon">📷</span>
+            <p id="dropText">Clique para escolher uma foto</p>
+            <small>JPG, PNG ou WebP · recomendado 800×1000px</small>
+          </label>
+          <img id="preview" class="preview" alt="Pré-visualização">
+        </div>
+
+        <div class="field">
+          <label for="nameInput">Nome da peça *</label>
+          <input type="text" id="nameInput" placeholder="Ex: Suéter Gola Alta Azul" required>
+        </div>
+
+        <div class="field">
+          <label for="priceInput">Preço (€) *</label>
+          <input type="number" id="priceInput" step="0.01" min="0" placeholder="89.90" required>
+        </div>
+
+        <div class="field">
+          <label for="catInput">Categoria *</label>
+          <select id="catInput" required></select>
+        </div>
+
+        <div class="field full" style="flex-direction:row;gap:12px;justify-content:flex-end">
+          <button type="reset" class="btn btn-ghost">Limpar</button>
+          <button type="submit" class="btn btn-primary">Adicionar ao catálogo</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Lista de peças já adicionadas -->
+    <section class="panel">
+      <h2>Peças no catálogo</h2>
+      <div id="adminList" class="admin-list"></div>
+    </section>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
